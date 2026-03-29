@@ -9,7 +9,7 @@ CHROMA_PATH = "data/chroma_db"
 COLLECTION_NAME = "normativa_laboral"
 
 embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
-    model_name="paraphrase-multilingual-mpnet-base-v2"
+    model_name="all-MiniLM-L6-v2"
 )
 
 def get_collection():
@@ -30,7 +30,7 @@ def buscar_fragmentos(consulta: str, categoria: str = None, k: int = 4):
     from langchain_community.embeddings import HuggingFaceEmbeddings
 
     embeddings = HuggingFaceEmbeddings(
-        model_name="paraphrase-multilingual-mpnet-base-v2"
+        model_name="all-MiniLM-L6-v2"
     )
 
     vectorstore = Chroma(
@@ -60,7 +60,7 @@ def añadir_documentos(documentos):
     from langchain_community.embeddings import HuggingFaceEmbeddings
 
     embeddings = HuggingFaceEmbeddings(
-        model_name="paraphrase-multilingual-mpnet-base-v2"
+        model_name="all-MiniLM-L6-v2"
     )
 
     vectorstore = Chroma.from_documents(
