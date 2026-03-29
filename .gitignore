@@ -8,6 +8,5 @@ wheels/
 
 # Virtual environments
 .venv
-data/chroma_db
 data/docs
 .env
