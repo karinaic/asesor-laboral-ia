@@ -10,3 +10,4 @@ wheels/
 .venv
 data/docs
 .env
+data/chroma_db
