@@ -21,7 +21,7 @@ def get_vectorstore():
         embedding=embeddings
     )
 
-def buscar_fragmentos_pinecone(consulta: str, categoria: str = None, k: int = 4):
+def buscar_fragmentos_pinecone(consulta: str, categoria: str = None, k: int = 6):
     vectorstore = get_vectorstore()
     resultados = vectorstore.similarity_search(consulta, k=k)
     return resultados
