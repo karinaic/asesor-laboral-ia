@@ -21,8 +21,8 @@ def procesar_documentos(ruta_docs: str = DOCS_PATH):
     Carga, divide e indexa todos los documentos de la carpeta data/docs.
     """
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=600,
-        chunk_overlap=100,
+        chunk_size=300,
+        chunk_overlap=50,
         separators=["\nArtículo", "\nCAPÍTULO", "\nCapítulo", "\n\n", "\n", " "]
     )
 
