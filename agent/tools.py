@@ -35,8 +35,8 @@ def buscar_normativa(consulta: str, categoria: str) -> str:
     Busca artículos legales relevantes en la base de conocimiento.
     Úsala después de clasificar la pregunta.
     """
-    from rag.vectorstore import buscar_fragmentos
-    resultados = buscar_fragmentos(consulta, categoria)
+    from rag.vectorstore_pinecone import buscar_fragmentos_pinecone
+    resultados = buscar_fragmentos_pinecone(consulta, categoria)
     if not resultados:
         return "No se encontraron artículos relevantes en la base de conocimiento."
     contexto = ""

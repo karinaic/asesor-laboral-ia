@@ -1,6 +1,6 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
-from rag.vectorstore import añadir_documentos
+from rag.vectorstore_pinecone import añadir_documentos_pinecone as añadir_documentos
 import os
 
 DOCS_PATH = "data/docs"
