@@ -33,17 +33,26 @@ def clasificar_pregunta(consulta: str) -> str:
 def buscar_normativa(consulta: str, categoria: str) -> str:
     """
     Busca artículos legales relevantes en la base de conocimiento.
-    Úsala después de clasificar la pregunta.
+    Usa embeddings multilingües + reranker para máxima precisión.
     """
     from rag.vectorstore_pinecone import buscar_fragmentos_pinecone
-    resultados = buscar_fragmentos_pinecone(consulta, categoria, k=6)
+    from rag.reranker import rerank_documentos
+
+    # Recupera más fragmentos para que el reranker tenga donde elegir
+    resultados = buscar_fragmentos_pinecone(consulta, categoria, k=10)
+
     if not resultados:
         return "No se encontraron artículos relevantes en la base de conocimiento."
+
+    # Reranking — selecciona los 4 más relevantes
+    resultados_reranked = rerank_documentos(consulta, resultados, top_k=4)
+
     contexto = ""
-    for i, r in enumerate(resultados, 1):
+    for i, r in enumerate(resultados_reranked, 1):
         fuente = r.metadata.get("fuente", "Fuente desconocida")
         articulo = r.metadata.get("articulo", "")
         contexto += f"\n[{i}] {fuente} {articulo}\n{r.page_content}\n"
+
     return contexto
 
 
