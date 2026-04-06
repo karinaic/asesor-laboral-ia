@@ -1,0 +1,12 @@
+{
+  "experimento": "mas_contexto",
+  "descripcion": "Mas fragmentos al LLM — chunk 300, k=15, reranker top 6",
+  "timestamp": "20260406-2346",
+  "configuracion": {
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "k_retrieval": 15,
+    "top_k_reranker": 6,
+    "embeddings": "paraphrase-multilingual-MiniLM-L12-v2"
+  }
+}

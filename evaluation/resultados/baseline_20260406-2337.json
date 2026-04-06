@@ -1,0 +1,12 @@
+{
+  "experimento": "baseline",
+  "descripcion": "Configuracion actual — chunk 300, k=10, reranker",
+  "timestamp": "20260406-2337",
+  "configuracion": {
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "k_retrieval": 10,
+    "top_k_reranker": 4,
+    "embeddings": "paraphrase-multilingual-MiniLM-L12-v2"
+  }
+}

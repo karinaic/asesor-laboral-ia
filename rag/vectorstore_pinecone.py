@@ -55,7 +55,7 @@ def ensemble_manual(consulta: str, semantico_docs: list, bm25_docs: list, k: int
     return [item["doc"] for item in ordenados[:k]]
 
 
-def buscar_fragmentos_pinecone(consulta: str, categoria: str = None, k: int = 10) -> list:
+def buscar_fragmentos_pinecone(consulta: str, categoria: str = None, k: int = 15) -> list:
     """
     Búsqueda híbrida: semántica (Pinecone) + exacta (BM25).
     Recupera child chunks y devuelve sus parent docs completos.

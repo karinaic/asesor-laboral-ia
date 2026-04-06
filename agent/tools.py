@@ -45,7 +45,7 @@ def buscar_normativa(consulta: str, categoria: str) -> str:
         return "No se encontraron artículos relevantes en la base de conocimiento."
 
     # Reranking — selecciona los 4 más relevantes
-    resultados_reranked = rerank_documentos(consulta, resultados, top_k=4)
+    resultados_reranked = rerank_documentos(consulta, resultados, top_k=6)
 
     contexto = ""
     for i, r in enumerate(resultados_reranked, 1):
