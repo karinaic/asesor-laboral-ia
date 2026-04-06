@@ -63,10 +63,12 @@ def verificar_ambito(consulta: str) -> str:
     Úsala cuando no estés seguro de si debes responder.
     """
     palabras_clave_laborales = [
-        "trabajo", "empresa", "jornada", "salario", "sueldo",
-        "vacaciones", "permiso", "baja", "despido", "contrato",
-        "nómina", "convenio", "empleado", "trabajador", "erte",
-        "paro", "desempleo", "excedencia", "accidente laboral"
+       "trabajo", "empresa", "jornada", "salario", "sueldo",
+    "vacaciones", "permiso", "baja", "despido", "despedido",
+    "contrato", "nómina", "convenio", "empleado", "trabajador",
+    "erte", "paro", "desempleo", "excedencia", "accidente laboral",
+    "indemnización", "finiquito", "sindical", "huelga", "jornada",
+    "reducción", "excedencia", "maternidad", "paternidad"
     ]
     consulta_lower = consulta.lower()
     coincidencias = [p for p in palabras_clave_laborales if p in consulta_lower]
