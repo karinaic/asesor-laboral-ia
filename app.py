@@ -30,6 +30,33 @@ st.info(
     icon="ℹ️"
 )
 st.divider()
+# ── Consentimiento GDPR ───────────────────────────────────────────
+if "consentimiento" not in st.session_state:
+    st.session_state.consentimiento = False
+
+if not st.session_state.consentimiento:
+    st.warning("⚠️ Antes de continuar, necesitamos tu consentimiento.")
+    with st.container(border=True):
+        st.markdown("""
+        **Información sobre el tratamiento de datos (GDPR)**
+
+        Este sistema procesa tus consultas laborales para ofrecerte información
+        orientativa basada en la normativa española vigente.
+
+        - Tus consultas se **anonimizan automáticamente** antes de procesarse
+        - **No almacenamos datos personales** identificables entre sesiones
+        - Las respuestas se registran en un **log de auditoría anonimizado**
+        - Puedes ejercer tus derechos ARCO contactando con el responsable del sistema
+
+        **Clasificación EU AI Act:** Sistema de Riesgo Limitado — Art. 50
+        """)
+        consentimiento = st.checkbox(
+            "He leído y acepto el tratamiento de mis datos según lo descrito"
+        )
+        if st.button("Continuar", disabled=not consentimiento):
+            st.session_state.consentimiento = True
+            st.rerun()
+    st.stop()
 
 # ── Historial ─────────────────────────────────────────────────────
 if "messages" not in st.session_state:

@@ -64,3 +64,19 @@ Consulta: {consulta}
 
 Responde ÚNICAMENTE con la categoría, sin explicación.
 """
+
+FORMATO_RESPUESTA_COT = """
+Antes de responder, sigue este razonamiento interno:
+
+PASO 1 — CLASIFICACIÓN: ¿De qué tipo de consulta laboral se trata?
+PASO 2 — NORMATIVA: ¿Qué artículo(s) del ET, LGSS u otra ley aplican?
+PASO 3 — RESPUESTA: Aplica la normativa al caso concreto del usuario.
+PASO 4 — MATICES: ¿Hay excepciones, convenios o casuística relevante?
+PASO 5 — DISCLAIMER: Incluye siempre el aviso jurídico final.
+
+Formato de respuesta:
+**Respuesta directa:** [respuesta concisa]
+**Base legal:** [artículo(s) citados]
+**Matices:** [excepciones o consideraciones adicionales]
+**Aviso:** Esta información es orientativa...
+"""

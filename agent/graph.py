@@ -16,6 +16,7 @@ class EstadoAgente(TypedDict):
     categoria: str
     contexto_legal: str
     dentro_ambito: bool
+    chunk_ids: list  # nuevo
 
 
 # ── Modelo LLM ────────────────────────────────────────────────────
@@ -52,7 +53,16 @@ def nodo_buscar(estado: EstadoAgente) -> dict:
         "consulta": consulta,
         "categoria": categoria
     })
-    return {"contexto_legal": contexto}
+    
+    # Extrae chunk_ids para trazabilidad en auditoria
+    from rag.vectorstore_pinecone import buscar_fragmentos_pinecone
+    fragmentos = buscar_fragmentos_pinecone(consulta, k=6)
+    chunk_ids = [
+        f"{f.metadata.get('fuente','')}-{f.metadata.get('articulo','')}-{i}"
+        for i, f in enumerate(fragmentos)
+    ]
+    
+    return {"contexto_legal": contexto, "chunk_ids": chunk_ids}
 
 
 def nodo_generar(estado: EstadoAgente) -> dict:
