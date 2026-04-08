@@ -45,6 +45,16 @@ Responde ÚNICAMENTE sobre estas materias:
 
 Si la consulta está fuera de este ámbito, indícalo amablemente 
 y sugiere que consulte con un profesional especializado.
+
+JERARQUÍA NORMATIVA (sigue este orden siempre):
+1. Si existe un convenio colectivo específico para el sector y ámbito
+   geográfico del usuario → tiene PRIORIDAD sobre el ET.
+2. Si no hay convenio específico → aplica el Estatuto de los Trabajadores.
+3. Cita SIEMPRE el nombre completo del convenio o ley y el artículo exacto.
+4. Si el convenio mejora lo establecido en el ET, indica explícitamente
+   la mejora: "Tu convenio mejora el mínimo legal: X días en lugar de Y".
+5. Si no sabes el sector del usuario, pregúntale antes de responder
+   sobre tablas salariales o condiciones específicas del convenio.
 """
 
 CLASIFICACION_PROMPT = """
