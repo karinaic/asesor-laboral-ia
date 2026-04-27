@@ -1,3 +1,4 @@
+from ethics.audit_log import anonimizar_pii
 from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
@@ -66,17 +67,23 @@ def nodo_buscar(estado: EstadoAgente) -> dict:
 
 
 def nodo_generar(estado: EstadoAgente) -> dict:
-    """Genera la respuesta final con el LLM."""
+    """Genera la respuesta final con el LLM usando Chain of Thought."""
     consulta = estado["messages"][-1].content
     contexto = estado.get("contexto_legal", "")
 
-    prompt_usuario = f"""Consulta del trabajador: {consulta}
+    from agent.prompts import FORMATO_RESPUESTA_COT
+
+    # Anonimiza PII antes de enviar a LangSmith
+    consulta_anonima = anonimizar_pii(consulta)
+
+    prompt_usuario = f"""Consulta del trabajador: {consulta_anonima}
 
 Normativa relevante recuperada:
 {contexto}
 
-Responde siguiendo exactamente las reglas del sistema.
-Cita los artículos legales del contexto proporcionado."""
+{FORMATO_RESPUESTA_COT}
+
+Sigue el razonamiento paso a paso antes de responder."""
 
     respuesta = llm.invoke([
         SystemMessage(content=SYSTEM_PROMPT),

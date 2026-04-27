@@ -1,3 +1,5 @@
+from guardrails.rate_limiter import rate_limiter
+from guardrails.rag_defense import verificar_fragmentos_rag, sanitizar_contexto
 import streamlit as st
 import time
 from langchain_core.messages import HumanMessage
@@ -58,6 +60,14 @@ if not st.session_state.consentimiento:
             st.rerun()
     st.stop()
 
+# ── Session ID para rate limiting ────────────────────────────────
+if "session_id" not in st.session_state:
+    import hashlib, time as t
+    st.session_state.session_id = hashlib.sha256(
+        str(t.time()).encode()
+    ).hexdigest()[:16]
+
+
 # ── Historial ─────────────────────────────────────────────────────
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -88,6 +98,18 @@ if prompt := st.chat_input("Escribe tu consulta laboral..."):
     with st.chat_message("user"):
         st.markdown(prompt)
     st.session_state.messages.append({"role": "user", "content": prompt})
+
+    # Rate limiting
+    limite = rate_limiter.verificar_limite(
+        st.session_state.session_id, prompt
+    )
+    if not limite["permitido"]:
+        with st.chat_message("assistant"):
+            st.warning(limite["mensaje"])
+        st.session_state.messages.append({
+            "role": "assistant", "content": limite["mensaje"]
+        })
+        st.stop()
 
     validacion = verificar_input(prompt)
 
