@@ -217,12 +217,11 @@ with st.sidebar:
     with st.expander("📊 Estadísticas de uso"):
         stats = obtener_estadisticas_audit()
         if "error" not in stats:
-            st.metric("Total consultas", stats["total_consultas"])
-            st.metric("Con cita legal", stats["respuestas_con_cita_legal"])
-            st.metric("Con disclaimer", stats["respuestas_con_disclaimer"])
-            st.metric("Tiempo medio", stats["tiempo_medio_respuesta_ms"])
+            st.metric("Total consultas", stats.get("total_consultas", 0))
+            st.metric("Errores", stats.get("consultas_con_error", 0))
+            st.metric("Tiempo medio", stats.get("tiempo_medio_ms", "N/A"))
         else:
-            st.caption("Sin datos todavía.")
+            st.caption("Sin datos todavia.")
 
     st.divider()
     if st.button("🗑️ Limpiar conversación"):
