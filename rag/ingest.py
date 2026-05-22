@@ -80,6 +80,15 @@ REGISTRO_DOCUMENTOS = {
         "jerarquia": 2,
         "nombre_completo": "IX Convenio Colectivo Estatal de Gestorias Administrativas"
     },
+    "ley_trabajo_distancia.pdf": {
+        "tipo_norma": "ley_estatal",
+        "sector": "general",
+        "ambito_geografico": "nacional",
+        "vigencia": "2021-vigente",
+        "codigo_regcon": "L-10-2021",
+        "jerarquia": 1,
+        "nombre_completo": "Ley 10/2021 de Trabajo a Distancia"
+    },
 }
 
 
