@@ -89,6 +89,24 @@ REGISTRO_DOCUMENTOS = {
         "jerarquia": 1,
         "nombre_completo": "Ley 10/2021 de Trabajo a Distancia"
     },
+    "lo_igualdad_mujeres_hombres.pdf": {
+        "tipo_norma": "ley_organica",
+        "sector": "general",
+        "ambito_geografico": "nacional",
+        "vigencia": "2007-vigente",
+        "codigo_regcon": "LO-3-2007",
+        "jerarquia": 1,
+        "nombre_completo": "Ley Organica 3/2007 para la Igualdad Efectiva de Mujeres y Hombres"
+    },
+    "ley_igualdad_trato_no_discriminacion.pdf": {
+        "tipo_norma": "ley_estatal",
+        "sector": "general",
+        "ambito_geografico": "nacional",
+        "vigencia": "2022-vigente",
+        "codigo_regcon": "L-15-2022",
+        "jerarquia": 1,
+        "nombre_completo": "Ley 15/2022 Integral para la Igualdad de Trato y No Discriminacion"
+    },
 }
 
 
